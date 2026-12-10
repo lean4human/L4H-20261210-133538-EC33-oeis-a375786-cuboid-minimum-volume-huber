@@ -24,6 +24,30 @@
           "value": "该猜想给出达到 OEIS A375786 每一项最小体积的选择规则。对具有给定表面积的长方体，这一规则只需比较它们的两条最短边。"
         }
       },
+      "review": {
+        "boundary_cases": "The source starts at n = 1, when the unit cube is the sole member. Equal consecutive edges, equality in the tie-break and equal volumes are admitted.",
+        "correspondence": {
+          "conclusion": "The chosen triple has volume at most that of every other member of the same family, which realizes the minimum value defining a(n).",
+          "correspondence": "Closed intervals retain all positive solutions of the surface equation, and the explicit disjunction is the least-pair rule stated in COMMENTS.",
+          "definitions": "An ordered positive natural triple has surface twice the sum of its pair products and volume equal to the product of its three coordinates.",
+          "hypotheses": "The index is positive. The chosen triple belongs to the equal-surface family and is lexicographically least in its first two ordered coordinates.",
+          "reviewer": "site-review-1wTpWHe7eRSz_UB469Py1iDySKoF30hUzzssHPzxTQI",
+          "scope": "The full minimum-attainment conjecture in the first COMMENTS paragraph is covered. The maximum-volume remark and the archive follow-up questions have separate coordinates.",
+          "source_statement": "OEIS A375786 COMMENTS first paragraph states the minimum-volume conjecture and its second-edge tie-break. NAME defines a(n), and OFFSET starts at 1."
+        },
+        "dependencies": "The target uses Mathlib closed natural-number intervals, finite products, filters and elementary natural-number arithmetic. The pinned TrureTuring declaration supplies the proof citation.",
+        "domains": "The index and all edge lengths are positive integers, represented by natural numbers with lower bound one. Edges are weakly ordered.",
+        "evidence": {
+          "audit_sha256": "471a84f44b4a9c547710407ea36dacd35f1e6671529656656088514403a5257a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f36aabbd5fb3a8359ba5dfd827af96923e1b21b3af8cd301d477e6ba0aac2f4b"
+        },
+        "nonvacuity": "The cube of edge n lies in the finite family for each positive index, which guarantees that a member with a lexicographically least pair exists.",
+        "preparer": "site-publication-ca8bb27af1c78f3b63c0ff7b9f65b6985198208e",
+        "reviewer": "site-review-1wTpWHe7eRSz_UB469Py1iDySKoF30hUzzssHPzxTQI",
+        "source_sha256": "4c16abcc5bd5b3e67c78a83327d13663bf866488613d6d6eb419117d7587b7a9",
+        "target_digest": "c41b8c1d8a32350787d9dac2d67a9391745303ea8d0ec3ea185c264ea490b4b9"
+      },
       "source": {
         "authors": [
           "Felix Huber"
@@ -34,7 +58,7 @@
         "revision": "ca8bb27af1c78f3b63c0ff7b9f65b6985198208e",
         "sha256": "4c16abcc5bd5b3e67c78a83327d13663bf866488613d6d6eb419117d7587b7a9"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "c41b8c1d8a32350787d9dac2d67a9391745303ea8d0ec3ea185c264ea490b4b9"
     }
   }
