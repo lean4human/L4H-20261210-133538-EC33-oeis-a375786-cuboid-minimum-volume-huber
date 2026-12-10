@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Fix a positive integer $n$. Consider cuboids",
+      "id": "positive-index",
+      "lean_fragment": "∀ n : ℕ, 1 ≤ n → ∀ p ∈ huberA375786Cuboids n,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Consider cuboids with positive integer edge lengths $x\\le y\\le z$ and surface area $6n^2$, the surface area of the cube of edge length $n$. Their edges satisfy $xy+yz+xz=3n^2$",
+      "id": "ordered-cuboids",
+      "lean_fragment": "def huberA375786Cuboids (n : ℕ) : Finset (ℕ × ℕ × ℕ) :=\n  (Finset.Icc 1 (3 * n ^ 2) ×ˢ Finset.Icc 1 (3 * n ^ 2) ×ˢ Finset.Icc 1 (3 * n ^ 2)).filter\n    fun p => p.1 ≤ p.2.1 ∧ p.2.1 ≤ p.2.2 ∧\n      p.1 * p.2.1 + p.2.1 * p.2.2 + p.1 * p.2.2 = 3 * n ^ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Their edges satisfy $xy+yz+xz=3n^2$, and their volume is $xyz$.",
+      "id": "volume",
+      "lean_fragment": "def huberA375786Volume (p : ℕ × ℕ × ℕ) : ℕ :=\n  p.1 * p.2.1 * p.2.2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Among these cuboids, choose one with the smallest $x$, breaking ties by choosing the smallest $y$.",
+      "id": "least-pair",
+      "lean_fragment": "(∀ q ∈ huberA375786Cuboids n, p.1 < q.1 ∨ (p.1 = q.1 ∧ p.2.1 ≤ q.2.1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is the volume of the chosen cuboid always at most the volume of every cuboid in the family? Equivalently, does this rule always attain the minimum volume $a(n)$ of OEIS A375786?",
+      "id": "minimum-attainment",
+      "lean_fragment": "∀ q ∈ huberA375786Cuboids n, huberA375786Volume p ≤ huberA375786Volume q",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The family contains $(n,n,n)$, and the surface equation bounds every edge by $3n^2$.",
+      "id": "family-bounds",
+      "lean_fragment": "def huberA375786Cuboids (n : ℕ) : Finset (ℕ × ℕ × ℕ) :=\n  (Finset.Icc 1 (3 * n ^ 2) ×ˢ Finset.Icc 1 (3 * n ^ 2) ×ˢ Finset.Icc 1 (3 * n ^ 2)).filter\n    fun p => p.1 ≤ p.2.1 ∧ p.2.1 ≤ p.2.2 ∧\n      p.1 * p.2.1 + p.2.1 * p.2.2 + p.1 * p.2.2 = 3 * n ^ 2",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-ca8bb27af1c78f3b63c0ff7b9f65b6985198208e",
+  "reading": {
+    "en": {
+      "contribution": "The target represents the entire finite family of ordered positive integer cuboids and states that any member with a lexicographically least first-two-edge pair attains the minimum volume.",
+      "credit": "Felix Huber posed the conjecture recorded in OEIS A375786 and the entry reports checking it through index 1000. The TrureTuring team supplied the pinned universal Lean proof.",
+      "motivation": "For cuboids of prescribed surface area, the conjecture determines whether comparing the two shortest edges suffices to select a member of least volume.",
+      "statement": "Fix a positive integer $n$. Consider cuboids with positive integer edge lengths $x\\le y\\le z$ and surface area $6n^2$, the surface area of the cube of edge length $n$. Their edges satisfy $xy+yz+xz=3n^2$, and their volume is $xyz$.\n\nAmong these cuboids, choose one with the smallest $x$, breaking ties by choosing the smallest $y$. Is the volume of the chosen cuboid always at most the volume of every cuboid in the family? Equivalently, does this rule always attain the minimum volume $a(n)$ of OEIS A375786?",
+      "title": "Huber's Minimum-Volume Cuboid Conjecture"
+    },
+    "zh": {
+      "contribution": "Lean 目标刻画所有符合表面积条件的正整数有序边长三元组，并比较首两边按字典序最小的成员与同族每个成员的体积。",
+      "credit": "菲利克斯·胡贝尔在 OEIS A375786 中提出猜想，该条目记录已检验到下标 1000。所引固定版本的全称 Lean 证明由 TrureTuring 团队给出。",
+      "motivation": "对具有给定表面积的整数边长方体，猜想问只比较两条最短边，是否就能选出体积达到最小值的长方体。",
+      "statement": "任取正整数 $n$。考虑边长为正整数 $x\\le y\\le z$、表面积为 $6n^2$ 的长方体。它们与边长为 $n$ 的正方体表面积相同，边长满足 $xy+yz+xz=3n^2$，体积为 $xyz$。\n\n在这些长方体中先取最小的 $x$，若有多个长方体的 $x$ 相同，再取最小的 $y$。按此规则选出的长方体，其体积是否总是不超过同一族中任何长方体的体积？也就是说，这一规则是否总能达到 OEIS A375786 定义的最小体积 $a(n)$？",
+      "title": "胡贝尔的最小体积长方体猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-133538-EC33-oeis-a375786-cuboid-minimum-volume-huber",
+  "review_scope": {
+    "boundary_cases": "The source starts at n = 1, when the unit cube is the sole member. Equal consecutive edges, equality in the tie-break and equal volumes are admitted.",
+    "correspondence": {
+      "conclusion": "The chosen triple has volume at most that of every other member of the same family, which realizes the minimum value defining a(n).",
+      "correspondence": "Closed intervals retain all positive solutions of the surface equation, and the explicit disjunction is the least-pair rule stated in COMMENTS.",
+      "definitions": "An ordered positive natural triple has surface twice the sum of its pair products and volume equal to the product of its three coordinates.",
+      "hypotheses": "The index is positive. The chosen triple belongs to the equal-surface family and is lexicographically least in its first two ordered coordinates.",
+      "reviewer": "site-review-1wTpWHe7eRSz_UB469Py1iDySKoF30hUzzssHPzxTQI",
+      "scope": "The full minimum-attainment conjecture in the first COMMENTS paragraph is covered. The maximum-volume remark and the archive follow-up questions have separate coordinates.",
+      "source_statement": "OEIS A375786 COMMENTS first paragraph states the minimum-volume conjecture and its second-edge tie-break. NAME defines a(n), and OFFSET starts at 1."
+    },
+    "dependencies": "The target uses Mathlib closed natural-number intervals, finite products, filters and elementary natural-number arithmetic. The pinned TrureTuring declaration supplies the proof citation.",
+    "domains": "The index and all edge lengths are positive integers, represented by natural numbers with lower bound one. Edges are weakly ordered.",
+    "nonvacuity": "The cube of edge n lies in the finite family for each positive index, which guarantees that a member with a lexicographically least pair exists.",
+    "preparer": "site-publication-ca8bb27af1c78f3b63c0ff7b9f65b6985198208e",
+    "reviewer": "site-review-1wTpWHe7eRSz_UB469Py1iDySKoF30hUzzssHPzxTQI",
+    "source_sha256": "4c16abcc5bd5b3e67c78a83327d13663bf866488613d6d6eb419117d7587b7a9",
+    "target_digest": "c41b8c1d8a32350787d9dac2d67a9391745303ea8d0ec3ea185c264ea490b4b9"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Felix Huber"
+    ],
+    "locator": "A375786, COMMENTS, first paragraph (the conjecture and its tie-break rule). NAME and OFFSET give the definition of the sequence and its starting index.",
+    "path": "README.md",
+    "prior_credit": "Felix Huber posed the conjecture recorded in OEIS A375786. The entry reports checking it through a(1000). The TrureTuring team supplied a Lean proof for every positive n in the cited fixed declaration.\n\nOEIS A375786 记载菲利克斯·胡贝尔的猜想，并报告已检查到 a(1000)。所引 TrureTuring 固定声明给出了覆盖所有正整数 n 的 Lean 证明。",
+    "revision": "ca8bb27af1c78f3b63c0ff7b9f65b6985198208e",
+    "sha256": "4c16abcc5bd5b3e67c78a83327d13663bf866488613d6d6eb419117d7587b7a9"
+  },
+  "source_digest": "4c16abcc5bd5b3e67c78a83327d13663bf866488613d6d6eb419117d7587b7a9",
+  "sources": {
+    "README.md": {
+      "sha256": "4c16abcc5bd5b3e67c78a83327d13663bf866488613d6d6eb419117d7587b7a9"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- Ordered cuboids with surface area equal to that of a cube of edge length n. -/\ndef huberA375786Cuboids (n : ℕ) : Finset (ℕ × ℕ × ℕ) :=\n  (Finset.Icc 1 (3 * n ^ 2) ×ˢ Finset.Icc 1 (3 * n ^ 2) ×ˢ Finset.Icc 1 (3 * n ^ 2)).filter\n    fun p => p.1 ≤ p.2.1 ∧ p.2.1 ≤ p.2.2 ∧\n      p.1 * p.2.1 + p.2.1 * p.2.2 + p.1 * p.2.2 = 3 * n ^ 2\n\ndef huberA375786Volume (p : ℕ × ℕ × ℕ) : ℕ :=\n  p.1 * p.2.1 * p.2.2\n\n/-- A cuboid with lexicographically least pair of shortest edges attains the minimum volume. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 1 ≤ n → ∀ p ∈ huberA375786Cuboids n,\n    (∀ q ∈ huberA375786Cuboids n, p.1 < q.1 ∨ (p.1 = q.1 ∧ p.2.1 ≤ q.2.1)) →\n    ∀ q ∈ huberA375786Cuboids n, huberA375786Volume p ≤ huberA375786Volume q\n",
+    "state": "preparing",
+    "target_digest": "c41b8c1d8a32350787d9dac2d67a9391745303ea8d0ec3ea185c264ea490b4b9"
+  },
+  "target_id": "proposition"
+}

@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The implication excludes n = 0 from the asserted positive-index cases. At n = 1 the three positive pair products sum to three.",
+      "clause": "positive-index",
+      "conclusion": "For each permitted n the target compares cuboids in the family for that same index, including cases beyond the reported finite check.",
+      "definitions": "The README positive integer n is a Lean natural constrained by 1 ≤ n. OEIS OFFSET starts the sequence at index 1.",
+      "dependencies": "The index binder uses natural-number order, and its bound agrees with OEIS A375786 OFFSET 1,2.",
+      "hypotheses": "Positivity is the only hypothesis on the index, in agreement with the entry, which claims the rule always works from its starting index.",
+      "nonvacuity": "Every permitted index has its own positive cube (n,n,n), which belongs to the family and permits a least-pair choice.",
+      "quantifiers": "The implication lies inside the universal quantifier over n, so the assertion is required for every positive natural number.",
+      "scope_and_credit": "Felix Huber is credited for the conjecture in A375786. Its finite check through a(1000) is historical evidence and the target keeps the universal scope.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The filter admits equal adjacent edges, and the closed interval includes both bounds. The source example has two equal shortest edges.",
+      "clause": "ordered-cuboids",
+      "conclusion": "Membership represents precisely the ordered positive integer cuboids of the required surface, since any such edge fits in the interval.",
+      "definitions": "The triple coordinates p.1, p.2.1 and p.2.2 are x, y and z, with positivity from the interval and weak ordering from the filter.",
+      "dependencies": "The family uses Mathlib finite products, closed natural intervals and filtering. The edge bound follows from positivity and the sum equation.",
+      "hypotheses": "The surface area of a rectangular cuboid is twice the sum of its three pair products. Matching the cube area 6n² gives exactly the filter equation.",
+      "nonvacuity": "The cube has the required order and satisfies xy + yz + xz = 3n², so the filter keeps it for each positive index.",
+      "quantifiers": "The family is defined for each n. The proposition ranges over its members both for the chosen cuboid and for every comparison cuboid.",
+      "scope_and_credit": "The surface convention is from A375786 NAME and COMMENTS. Ordering the edges is the coordinate convention for the two shortest edges.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The same product handles equal edges and the unit cube, whose volume is one. The geometric quantity has no normalization by surface area.",
+      "clause": "volume",
+      "conclusion": "The common product computes exactly the quantity minimized in A375786 NAME and compared in the frozen question.",
+      "definitions": "The definition multiplies the first, second and third natural coordinates, giving the geometric volume xyz.",
+      "dependencies": "The volume definition uses natural-number multiplication. The source example gives volume 104 for the triple (2,2,26).",
+      "hypotheses": "The comparison only uses the volume function on triples in the family, whose three edge lengths are positive integers.",
+      "nonvacuity": "The family member (n,n,n) gives volume n cubed, providing a volume value at every valid index.",
+      "quantifiers": "Volume depends on the individual triple and is applied to both the selected and comparison cuboids at any positive index.",
+      "scope_and_credit": "The OEIS definition concerns volume minimization. COMMENTS also records a maximum-volume observation as a separate statement.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Comparing p with itself is permitted by equality in the second branch. Two triples sharing both first edges have the same third edge since x + y is positive.",
+      "clause": "least-pair",
+      "conclusion": "This premise selects exactly those members with a lexicographically least pair, which are the candidates covered by the volume inequality.",
+      "definitions": "The ordered first coordinate is the shortest edge and the second coordinate is the second shortest edge, counting multiplicity.",
+      "dependencies": "The predicate uses natural strict and weak order, equality, and membership in the same family for the candidate and the quantified competitors.",
+      "hypotheses": "The premise allows either p.x < q.x or equality of first edges with p.y ≤ q.y. The latter inequality implements the tie-break.",
+      "nonvacuity": "A lexicographically least first-two-edge pair exists in the finite nonempty cuboid family for every positive index.",
+      "quantifiers": "For each candidate p in the family the least-pair premise compares its first two edges with those of every member q of the same family.",
+      "scope_and_credit": "The order matches the first and second sentences of Huber’s COMMENTS conjecture, including cases where several cuboids share their shortest edge.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal volumes satisfy the comparison. In the n = 6 example the selected triple (2,2,26) attains a(6) = 104.",
+      "clause": "minimum-attainment",
+      "conclusion": "The weak inequality says the selected volume is at most every competing volume. Because the selected triple is itself a member, that volume equals the attained minimum.",
+      "definitions": "OEIS A375786 NAME defines a(n) as the minimum of the volumes at the fixed surface area. The target expresses attainment by a member and its universal lower comparison.",
+      "dependencies": "The only quantities used in the conclusion are the defined volume product, membership in the cuboid family and the natural-number order.",
+      "hypotheses": "The selected triple belongs to the family and satisfies the two-edge rule. Every competing volume is from a member of that same family.",
+      "nonvacuity": "The cube gives nonempty membership and finiteness gives a least-pair member. Its membership supplies the attained value required by the source.",
+      "quantifiers": "All positive n and all members p satisfying the least-pair premise are covered, and the conclusion compares p to every member q for that n.",
+      "scope_and_credit": "Huber poses this attainment conjecture in A375786 and reports finite checking. The pinned TrureTuring result proves this universal statement, with uniqueness and closed formulas as separate questions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The bound includes its endpoint. For n = 1 the positive products are all one, so the unit cube is the sole member.",
+      "clause": "family-bounds",
+      "conclusion": "The interval restriction preserves all eligible triples and the cube belongs, so the finite representation supports the full comparison in the source.",
+      "definitions": "The family comprises the triples in three copies of the closed interval from 1 to 3n² that pass the order and surface filters.",
+      "dependencies": "The bound follows from positive integer arithmetic and the filter equation. It introduces no additional restriction on the source family.",
+      "hypotheses": "With positive x, y and z, each edge is bounded by one of the pair products containing it. Each product is bounded by their sum 3n².",
+      "nonvacuity": "For positive n we have n ≤ 3n², and (n,n,n) meets all three interval conditions together with the order and area checks.",
+      "quantifiers": "For every index satisfying 1 ≤ n the same inclusive interval bounds all three coordinates of every triple in the family.",
+      "scope_and_credit": "The interval and explicit cube witness explain the Lean representation of the family in Huber’s entry. They are consequences of its geometric conditions.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f36aabbd5fb3a8359ba5dfd827af96923e1b21b3af8cd301d477e6ba0aac2f4b",
+  "repository": "lean4human/L4H-20261210-133538-EC33-oeis-a375786-cuboid-minimum-volume-huber",
+  "reviewer_operation": "site-review-1wTpWHe7eRSz_UB469Py1iDySKoF30hUzzssHPzxTQI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "A375786 NAME and OFFSET fix the minimum-volume sequence and its positive indices. Both sentences of the first COMMENTS paragraph are represented by the universal positive index, the full family of ordered positive edges at the prescribed surface, the product volume, the first-edge comparison with the second-edge tie-break, and the weak universal volume bound for the selected member. Its own membership witnesses attainment of the minimum. The cube and edge bound justify the finite family. The second COMMENTS paragraph gives a separate maximum-volume observation.",
+  "source_digest": "4c16abcc5bd5b3e67c78a83327d13663bf866488613d6d6eb419117d7587b7a9",
+  "target_id": "proposition"
+}
