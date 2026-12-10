@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-133538-EC33-oeis-a375786-cuboid-minimum-volume-huber",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Fix a positive integer $n$. Consider cuboids with positive integer edge lengths $x\\le y\\le z$ and surface area $6n^2$, the surface area of the cube of edge length $n$. Their edges satisfy $xy+yz+xz=3n^2$, and their volume is $xyz$.\n\nAmong these cuboids, choose one with the smallest $x$, breaking ties by choosing the smallest $y$. Is the volume of the chosen cuboid always at most the volume of every cuboid in the family? Equivalently, does this rule always attain the minimum volume $a(n)$ of OEIS A375786?",
+          "title": "Huber's Minimum-Volume Cuboid Conjecture",
+          "value": "The conjecture gives a rule for selecting a cuboid that attains each term of OEIS A375786. The rule compares only the two shortest edges of the cuboids with the prescribed surface area."
+        },
+        "zh": {
+          "statement": "任取正整数 $n$。考虑边长为正整数 $x\\le y\\le z$、表面积为 $6n^2$ 的长方体。它们与边长为 $n$ 的正方体表面积相同，边长满足 $xy+yz+xz=3n^2$，体积为 $xyz$。\n\n在这些长方体中先取最小的 $x$，若有多个长方体的 $x$ 相同，再取最小的 $y$。按此规则选出的长方体，其体积是否总是不超过同一族中任何长方体的体积？也就是说，这一规则是否总能达到 OEIS A375786 定义的最小体积 $a(n)$？",
+          "title": "胡贝尔的最小体积长方体猜想",
+          "value": "该猜想给出达到 OEIS A375786 每一项最小体积的选择规则。对具有给定表面积的长方体，这一规则只需比较它们的两条最短边。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Felix Huber"
+        ],
+        "locator": "A375786, COMMENTS, first paragraph (the conjecture and its tie-break rule). NAME and OFFSET give the definition of the sequence and its starting index.",
+        "path": "README.md",
+        "prior_credit": "Felix Huber posed the conjecture recorded in OEIS A375786. The entry reports checking it through a(1000). The TrureTuring team supplied a Lean proof for every positive n in the cited fixed declaration.\n\nOEIS A375786 记载菲利克斯·胡贝尔的猜想，并报告已检查到 a(1000)。所引 TrureTuring 固定声明给出了覆盖所有正整数 n 的 Lean 证明。",
+        "revision": "ca8bb27af1c78f3b63c0ff7b9f65b6985198208e",
+        "sha256": "4c16abcc5bd5b3e67c78a83327d13663bf866488613d6d6eb419117d7587b7a9"
+      },
+      "state": "preparing",
+      "target_digest": "c41b8c1d8a32350787d9dac2d67a9391745303ea8d0ec3ea185c264ea490b4b9"
+    }
+  }
 }
